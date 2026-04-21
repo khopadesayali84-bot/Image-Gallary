@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let currentIndex = 0;
 
-    // 🔹 CLICK IMAGE → OPEN LIGHTBOX
+    //  CLICK IMAGE → OPEN LIGHTBOX
     for (let i = 0; i < items.length; i++) {
 
         items[i].onclick = function () {
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-    // 🔹 FILTER BUTTONS
+    //  FILTER BUTTONS
     for (let i = 0; i < buttons.length; i++) {
 
         buttons[i].onclick = function () {
@@ -53,12 +53,12 @@ document.addEventListener("DOMContentLoaded", function () {
         };
     }
 
-    // 🔹 CLOSE LIGHTBOX
+    //  CLOSE LIGHTBOX
     document.querySelector(".lightbox-close").onclick = function () {
         lightbox.style.display = "none";
     };
 
-    // 🔹 NEXT IMAGE
+    //  NEXT IMAGE
     document.querySelector(".lightbox-next").onclick = function () {
 
         currentIndex++;
@@ -70,7 +70,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateImage();
     };
 
-    // 🔹 PREVIOUS IMAGE
+    //  PREVIOUS IMAGE
     document.querySelector(".lightbox-prev").onclick = function () {
 
         currentIndex--;
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
         updateImage();
     };
 
-    // 🔹 FUNCTION TO UPDATE IMAGE
+    //  FUNCTION TO UPDATE IMAGE
     function updateImage() {
         let img = items[currentIndex].querySelector("img");
 
