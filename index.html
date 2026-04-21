@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Image Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="gallery-container">
+        <div class="gallery-header">
+            <h1 class="gallery-title">Pixel Paradise</h1>
+            <p>Explore our stunning collection of images</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="architecture">Architecture</button>
+            <button class="filter-btn" data-filter="people">People</button>
+            <button class="filter-btn" data-filter="animals">Animals</button>
+        </div>
+
+        <div class="gallery-grid">
+
+          <div class="gallery-item" data-category="people" data-caption="group4">
+              <img src="images/peopleImg4.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="animals" data-caption="lion">
+              <img src="images/animalsImg1.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="nature" data-caption="valley">
+              <img src="images/natureImg1.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="architecture" data-caption="company">
+              <img src="images/architectureImg1.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="animals" data-caption="cat">
+              <img src="images/animalsImg2.jpeg" class="gallery-img">
+          </div>
+          
+          <div class="gallery-item" data-category="people" data-caption="group1">
+              <img src="images/peopleImg1.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="architecture" data-caption="house">
+              <img src="images/architectureImg2.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="people" data-caption="group2">
+              <img src="images/peopleImg2.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="nature" data-caption="sunrise">
+              <img src="images/natureImg2.jpeg" class="gallery-img">
+          </div>
+         
+          <div class="gallery-item" data-category="animals" data-caption="tiger">
+              <img src="images/animalsImg3.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="people" data-caption="lady">
+              <img src="images/peopleImg5.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="nature" data-caption="bridge">
+              <img src="images/natureImg3.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="architecture" data-caption="bunglow">
+              <img src="images/architectureImg3.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="people" data-caption="group3">
+              <img src="images/peopleImg3.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="animals" data-caption="deer">
+              <img src="images/animalsImg4.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="architecture" data-caption="company2">
+              <img src="images/architectureImg4.jpeg" class="gallery-img">
+          </div>
+
+          <div class="gallery-item" data-category="nature" data-caption="butterfly">
+              <img src="images/natureImg4.jpeg" class="gallery-img">
+          </div>
+
+          
+
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <div class="lightbox-content">
+            <i class="lightbox-close fas fa-times"></i>
+            <i class="lightbox-prev fas fa-chevron-left"></i>
+            <i class="lightbox-next fas fa-chevron-right"></i>
+            <img class="lightbox-img" src="" alt="">
+            <p class="lightbox-caption"></p>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+    <!-- <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gallery data
+            const galleryData = [
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?nature,water',
+                    category: 'nature',
+                    caption: 'Serene Waterfall'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?building,modern',
+                    category: 'architecture',
+                    caption: 'Modern Skyscraper'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?portrait,woman',
+                    category: 'people',
+                    caption: 'Portrait of a Woman'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?lion,wild',
+                    category: 'animals',
+                    caption: 'Majestic Lion'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?mountain,snow',
+                    category: 'nature',
+                    caption: 'Snowy Mountain Peak'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?bridge,night',
+                    category: 'architecture',
+                    caption: 'Bridge at Night'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?child,playing',
+                    category: 'people',
+                    caption: 'Playing Child'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?elephant,wild',
+                    category: 'animals',
+                    caption: 'Wild Elephant'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?forest,fog',
+                    category: 'nature',
+                    caption: 'Misty Forest'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?cathedral,old',
+                    category: 'architecture',
+                    caption: 'Ancient Cathedral'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?couple,beach',
+                    category: 'people',
+                    caption: 'Couple at Beach'
+                },
+                {
+                    src: 'https://source.unsplash.com/random/600x600/?bird,wild',
+                    category: 'animals',
+                    caption: 'Colorful Bird'
+                }
+            ];
+
+            // DOM elements
+            const galleryGrid = document.querySelector('.gallery-grid');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const lightbox = document.querySelector('.lightbox');
+            const lightboxImg = document.querySelector('.lightbox-img');
+            const lightboxCaption = document.querySelector('.lightbox-caption');
+            const lightboxClose = document.querySelector('.lightbox-close');
+            const lightboxPrev = document.querySelector('.lightbox-prev');
+            const lightboxNext = document.querySelector('.lightbox-next');
+
+            // Current image index for lightbox navigation
+            let currentImageIndex = 0;
+
+            // Initialize gallery
+            function initGallery() {
+                galleryGrid.innerHTML = '';
+                galleryData.forEach((item, index) => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = `gallery-item ${item.category}`;
+                    galleryItem.setAttribute('data-category', item.category);
+                    galleryItem.setAttribute('data-index', index);
+                    
+                    galleryItem.innerHTML = `
+                        <img src="${item.src}" alt="${item.caption}" class="gallery-img">
+                        <div class="gallery-overlay">
+                            <h3 class="gallery-caption">${item.caption}</h3>
+                            <span class="gallery-category">${item.category}</span>
+                        </div>
+                    `;
+                    
+                    galleryItem.addEventListener('click', () => openLightbox(index));
+                    galleryGrid.appendChild(galleryItem);
+                });
+            }
+
+            // Filter gallery items
+            function filterGallery(category) {
+                const items = document.querySelectorAll('.gallery-item');
+                
+                items.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            }
+
+            // Open lightbox
+            function openLightbox(index) {
+                currentImageIndex = parseInt(index);
+                const item = galleryData[currentImageIndex];
+                
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = item.caption;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            // Close lightbox
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            // Navigate to previous image
+            function prevImage() {
+                currentImageIndex = (currentImageIndex - 1 + galleryData.length) % galleryData.length;
+                const item = galleryData[currentImageIndex];
+                
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = item.caption;
+            }
+
+            // Navigate to next image
+            function nextImage() {
+                currentImageIndex = (currentImageIndex + 1) % galleryData.length;
+                const item = galleryData[currentImageIndex];
+                
+                lightboxImg.src = item.src;
+                lightboxCaption.textContent = item.caption;
+            }
+
+            // Event listeners
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    filterGallery(button.getAttribute('data-filter'));
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', prevImage);
+            lightboxNext.addEventListener('click', nextImage);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevImage();
+                    } else if (e.key === 'ArrowRight') {
+                        nextImage();
+                    }
+                }
+            });
+
+            // Close lightbox when clicking outside the image
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Initialize the gallery
+            initGallery();
+        });
+    </script> -->
+</body>
+</html>
